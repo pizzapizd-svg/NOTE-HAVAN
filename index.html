@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOTE HAVEN</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#070b14;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:25px 20px;background:#0d1628;
+ border-bottom:1px solid #193b70;
+}
+.logo{font-size:27px;font-weight:bold;color:#3995ff}
+.logo span{color:white}
+main{padding:20px;max-width:600px;margin:auto}
+h1{font-size:30px}
+p{color:#aab8ca;line-height:1.6}
+.card{
+ background:#101b2d;border:1px solid #203b60;
+ padding:20px;border-radius:16px;margin:15px 0;
+}
+button{
+ background:#1675e8;color:white;border:0;
+ padding:14px;border-radius:10px;
+ font-size:15px;width:100%;margin-top:10px;
+}
+button:active{opacity:.7}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ display:flex;background:#0d1628;
+ border-top:1px solid #24446e;
+ padding:10px 3px;
+}
+nav button{
+ background:transparent;color:#b7c9e2;
+ font-size:12px;padding:12px 2px;margin:0;
+}
+nav button.active{color:#3995ff}
+.page{display:none}
+.page.active{display:block}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">N<span>OTE HAVEN</span></div>
+ <p>ONE BRAND. ONE COMMUNITY.</p>
+</header>
+
+<main>
+ <section class="page active" id="home">
+  <h1>Добро пожаловать!</h1>
+  <p>NOTE HAVEN — международный цифровой бренд.</p>
+  <div class="card">
+   <h2>💙 Наша платформа</h2>
+   <p>Gaming • Media • Community • Technology</p>
+  </div>
+  <div class="card">
+   <h3>Добро пожаловать в NOTE HAVEN</h3>
+   <p>Открывай новые возможности вместе с нами.</p>
+  </div>
+ </section>
+
+ <section class="page" id="gaming">
+  <h1>🎮 Gaming</h1>
+  <div class="card">
+   <h3>Игровое направление</h3>
+   <p>PUBG MOBILE • OXIDE • Standoff 2</p>
+  </div>
+ </section>
+
+ <section class="page" id="media">
+  <h1>📱 Media</h1>
+  <div class="card">
+   <h3>Наши медиа</h3>
+   <p>Новости, видео и публикации NOTE HAVEN.</p>
+   <button onclick="window.open('https://t.me/NOTE_HAVEN_OFFICIAL')">
+    Telegram
+   </button>
+  </div>
+ </section>
+
+ <section class="page" id="community">
+  <h1>👥 Community</h1>
+  <div class="card">
+   <h3>Наше сообщество</h3>
+   <p>Стань частью NOTE HAVEN!</p>
+  </div>
+ </section>
+
+ <section class="page" id="profile">
+  <h1>👤 Профиль</h1>
+  <div class="card">
+   <h3>Пользователь</h3>
+   <p>Добро пожаловать в NOTE HAVEN.</p>
+  </div>
+ </section>
+</main>
+
+<nav>
+ <button class="active" onclick="go('home',this)">Главная</button>
+ <button onclick="go('gaming',this)">Gaming</button>
+ <button onclick="go('media',this)">Media</button>
+ <button onclick="go('community',this)">Community</button>
+ <button onclick="go('profile',this)">Профиль</button>
+</nav>
+
+<script>
+function go(id,btn){
+ document.querySelectorAll('.page').forEach(
+  p=>p.classList.remove('active')
+ );
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(
+  b=>b.classList.remove('active')
+ );
+ btn.classList.add('active');
+}
+</script>
+</body>
+</html>
+  
